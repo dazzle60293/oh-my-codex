@@ -1,0 +1,126 @@
+.message {
+  --rule: var(--vscode-widget-border, color-mix(in srgb, currentColor 16%, transparent));
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.message + .message { margin-top: 14px; }
+.message:is(.assistant, .plan) { scroll-margin-top: 14px; outline: none; }
+.message:is(.assistant, .plan):focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 4px; }
+.reply-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 5px 0 0 -4px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.reply-actions button { padding: 5px; }
+.reply-actions button:hover, .reply-actions .copied, .reply-actions [aria-pressed="true"] { color: var(--accent); }
+.reply-actions [aria-pressed="true"] svg { fill: currentColor; }
+details.message + details.message { margin-top: 2px; }
+.message:is(.user, .notice, .error) { white-space: pre-wrap; }
+.message.user {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.message.waiting { color: var(--muted); }
+.delivery {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+.delivery button { color: var(--accent); padding: 1px 5px; }
+
+.message.notice, .message summary { color: var(--vscode-descriptionForeground); }
+.message.error, .message:is([data-status="failed"], [data-status="declined"]) .status {
+  color: var(--vscode-errorForeground);
+}
+
+.message.plan, .message blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+.message .plan-label { display: block; color: var(--accent); margin-bottom: 6px; }
+.message .markdown > :first-child { margin-top: 0; }
+.message .markdown > :last-child { margin-bottom: 0; }
+.message :is(p, ol, ul, pre, blockquote, table) { margin: 0.65em 0; }
+.message :is(ul, ol) { padding-inline-start: 1.6em; }
+.message li > :is(ul, ol) { margin-block: 0; }
+.message :is(h1, h2, h3, h4, h5, h6) { font-size: 1.05em; margin: 1em 0 0.4em; }
+.message :is(h1, h2) { font-size: 1.16em; }
+.message hr { border: none; border-top: 1px solid var(--rule); }
+.message table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.96em;
+}
+
+.message :is(th, td) { padding: 5px 9px; border: 1px solid var(--rule); text-align: left; }
+.message th, .message :not(pre) > code {
+  background: var(--vscode-textCodeBlock-background, color-mix(in srgb, currentColor 8%, transparent));
+}
+
+.message :is(pre, code), .message.command .subject {
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+.message :not(pre) > code {
+  font-size: 0.94em;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: var(--vscode-textPreformat-foreground);
+}
+
+.message pre {
+  font-size: 0.95em;
+  line-height: 1.45;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid var(--rule);
+  background: var(--vscode-textCodeBlock-background);
+  tab-size: 4;
+}
+
+.message summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.94em;
+}
+
+.message summary:hover { background: var(--vscode-list-hoverBackground); }
+.message summary:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+.message summary::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.message[open] summary::before { transform: rotate(135deg); }
+.message .subject {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--vscode-foreground);
+}
+
+.message .status::first-letter { text-transform: uppercase; }
+.message[data-status="inProgress"] .status { color: var(--accent); }
+.message[open] .subject { white-space: pre-wrap; }
+.message[open] pre { margin: 4px 0 8px; max-height: 45vh; }

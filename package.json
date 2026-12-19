@@ -1,0 +1,133 @@
+{
+  "name": "codex-sessions",
+  "displayName": "oh-my-codex",
+  "description": "Run independent Codex conversations in editor tabs and reopen workspace history.",
+  "publisher": "dazzle60293",
+  "version": "0.1.19",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:codexSessions.chat"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexSessions.new",
+        "title": "New Codex Tab",
+        "category": "oh-my-codex",
+        "icon": {
+          "light": "media/sessions-light.svg",
+          "dark": "media/sessions-dark.svg"
+        }
+      },
+      {
+        "command": "codexSessions.history",
+        "title": "Open Session History",
+        "category": "oh-my-codex",
+        "icon": "$(history)"
+      },
+      {
+        "command": "codexSessions.rename",
+        "title": "Rename Session",
+        "category": "oh-my-codex"
+      },
+      {
+        "command": "codexSessions.add",
+        "title": "Add to oh-my-codex"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codexSessions.new",
+        "key": "ctrl+n",
+        "mac": "cmd+n",
+        "when": "activeWebviewPanelId == codexSessions.chat && !inQuickOpen && !inputFocus"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codexSessions.new",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codexSessions.history",
+          "when": "activeWebviewPanelId == codexSessions.chat",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codexSessions.rename",
+          "when": "activeWebviewPanelId == codexSessions.chat"
+        },
+        {
+          "command": "codexSessions.add",
+          "when": "editorTextFocus"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codexSessions.add",
+          "when": "editorTextFocus"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "codexSessions.add",
+          "when": "!explorerResourceIsFolder"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "oh-my-codex",
+      "properties": {
+        "codexSessions.executable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "codex",
+          "description": "Codex CLI executable on the workspace host. Set an absolute path if codex is not on PATH. Reload the window after changing it."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node build.mjs",
+    "test": "npm run check && npm run build && node --test dist/*.test.cjs",
+    "package": "npm test && vsce package --out oh-my-codex-$npm_package_version.vsix --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^3.6.0",
+    "dompurify": "^3.3.0",
+    "esbuild": "^0.27.0",
+    "marked": "^16.4.0",
+    "preact": "^10.28.0",
+    "typescript": "~5.9.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/dazzle60293/oh-my-codex.git"
+  }
+}

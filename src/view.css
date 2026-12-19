@@ -1,0 +1,179 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font: var(--vscode-font-size) var(--vscode-font-family);
+  --muted: var(--vscode-descriptionForeground);
+  --accent: var(--vscode-textLink-foreground);
+  --line: color-mix(in srgb, currentColor 16%, transparent);
+}
+.layout { height: 100vh; display: flex; flex-direction: column; }
+header, .row, button, .progress, h1 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  justify-content: center;
+  cursor: pointer;
+}
+button:enabled:hover { background: var(--vscode-toolbar-hoverBackground); }
+button:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+button:disabled { cursor: default; }
+svg { width: 16px; height: 16px; flex-shrink: 0; }
+header { padding: 7px 12px; gap: 4px; border-bottom: 1px solid var(--line); }
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  margin-right: auto;
+  text-align: left;
+}
+main { flex: 1; min-height: 0; overflow-y: auto; }
+.transcript { padding: 22px 18px; }
+.empty {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 22px 12px;
+  text-align: center;
+}
+h1 { margin: 0; font: 500 34px Georgia, serif; letter-spacing: -1px; gap: 11px; }
+h1 svg { color: var(--accent); width: 35px; height: 35px; }
+.empty p { margin: 12px 0 22px; color: var(--muted); font-size: 1.08em; }
+.empty button, .older { color: var(--accent); padding: 7px 10px; }
+.older { margin: 0 auto 18px; }
+:popover-open {
+  position: fixed;
+  height: auto;
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+}
+#history, #bookmarks {
+  inset: calc(anchor(bottom) + 5px) auto 8px clamp(8px, anchor(center) - 230px, 100% - 468px);
+  width: min(460px, 100% - 16px);
+}
+#settings {
+  position-anchor: --model-pill;
+  inset: 8px auto calc(anchor(top) + 6px) clamp(8px, anchor(left), 100% - 328px);
+  width: min(320px, 100% - 16px);
+}
+#settings:popover-open, .mode-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.picker-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: min(100%, 420px);
+  padding: 6px;
+  pointer-events: auto;
+  border: 1px solid var(--vscode-widget-border, var(--line));
+  border-radius: 8px;
+  background: var(--vscode-quickInput-background, var(--vscode-editor-background));
+  color: var(--vscode-quickInput-foreground, inherit);
+  box-shadow: 0 4px 16px var(--vscode-widget-shadow);
+}
+.picker-menu .row { font-size: inherit; padding-bottom: 5px; }
+[popovertarget="bookmarks"] { color: var(--accent); }
+#bookmarks strong { padding: 6px 8px 9px; font-size: 0.94em; }
+.bookmark-list { overflow-y: auto; overscroll-behavior: contain; }
+.bookmark-list .row { padding: 2px; gap: 2px; color: inherit; }
+.bookmark-list .jump {
+  flex: 1;
+  display: block;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bookmark-list button:focus { background: var(--vscode-list-hoverBackground); }
+.picker-menu input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 5px 7px;
+  border-radius: 4px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent);
+}
+.picker-menu input:focus { outline: 1px solid var(--vscode-focusBorder); }
+.picker-menu [role="status"] { color: var(--muted); padding: 6px; }
+.picker-menu .older { margin: 2px auto 0; }
+.picker-menu [role="listbox"] { overflow-y: auto; overscroll-behavior: contain; }
+#choices:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; border-radius: 4px; }
+.picker-menu [role="option"] {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.picker-menu [role="option"] span { opacity: 0.8; }
+.picker-menu button[aria-selected="true"] {
+  background: var(--vscode-quickInputList-focusBackground, var(--vscode-list-activeSelectionBackground));
+  color: var(--vscode-quickInputList-focusForeground, var(--vscode-list-activeSelectionForeground));
+}
+footer { width: min(100%, 712px); margin: 0 auto; padding: 8px 16px 16px; max-height: 75vh; overflow: auto; }
+.approval {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px;
+  background: color-mix(in srgb, var(--vscode-editor-foreground) 4%, var(--vscode-editor-background));
+}
+.row { color: var(--muted); font-size: 0.94em; }
+.primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.primary:enabled:hover { background: var(--vscode-button-hoverBackground); }
+.problem, .progress { padding: 4px 2px 10px; }
+.progress { color: var(--muted); gap: 8px; }
+.progress i { border-radius: 50%; width: 7px; height: 7px; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .progress i { animation: pulse 1.35s infinite alternate; }
+  @keyframes pulse { to { opacity: 0.25; } }
+}
+.problem { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--vscode-errorForeground); }
+.problem button { color: var(--accent); }
+.notice {
+  margin: 0 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-size: 0.95em;
+  line-height: 1.6;
+  padding: 9px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 28vh;
+  overflow-y: auto;
+}
+.notice button { float: right; line-height: 1; }
+.approval { border-color: var(--accent); margin-bottom: 10px; }
+.approval pre { font-family: var(--vscode-editor-font-family); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24vh; overflow: auto; }
+.approval button { padding: 5px 12px; }
+@media (max-width: 450px) {
+  .transcript { padding-inline: 11px; }
+  header { padding: 5px 6px; }
+}
+
+.title-edit { flex: 1; min-width: 0; padding: 3px 6px; font: inherit; font-weight: 600; color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background); border: 1px solid var(--vscode-focusBorder); border-radius: 4px; outline: none; }

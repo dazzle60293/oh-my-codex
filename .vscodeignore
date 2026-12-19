@@ -1,0 +1,6 @@
+**
+!package.json
+!README.md
+!media/*.svg
+!dist/extension.js
+!dist/ThirdPartyNotices.txt
